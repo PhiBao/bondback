@@ -3,58 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BondBack — deposit receipts</title>
+<title>BondBack — Rental Deposit Recovery Pack</title>
 <meta name="description" content="The deposit you get back because your agent kept the receipts.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
 </head>
 <body>
-<header style="max-width:960px;margin:0 auto;padding:28px 20px 8px">
-  <p class="hash muted">OPEN AGENTIC WEB · BROWSER AGENT · BRING YOUR OWN KEY</p>
-  <h1 style="font-size:34px;margin:6px 0">BondBack</h1>
-  <p class="claim" style="max-width:620px">The deposit you get back because your agent kept the receipts.</p>
-  <p class="muted" style="max-width:620px">Drop your lease, photos and ledger below. Deterministic checks grade each deduction; the assistant words the result. Nothing is sent without your confirmation.</p>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="./" class="brand" aria-label="BondBack home">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13.25" stroke="#B3362B" stroke-width="1.5"/><circle cx="15" cy="15" r="9.25" stroke="#B3362B" stroke-width="1.25"/><line x1="15" y1="11.5" x2="15" y2="18.5" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/><line x1="11.5" y1="15" x2="18.5" y2="15" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/></svg>
+      <span class="brand-name">BondBack</span>
+    </a>
+    <p class="mono-note">AI courtesy of Otari · your key optional</p>
+  </div>
 </header>
-<main style="max-width:960px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:20px">
-  <section aria-labelledby="intake-h" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
-    <h2 id="intake-h">1 · Your evidence (stays in this tab)</h2>
-    <label for="lease">Lease text (paste sections with numbers, e.g. “7. Cleaning…”)</label>
-    <textarea id="lease" rows="6" style="width:100%" placeholder="Paste lease text, or tap Use demo file."></textarea>
-    <p id="photos-note" class="muted">Photos: demo uses kitchen-moveout.jpg, wall-scrape.jpg. Hashes cover the file names and notes you provide.</p>
-    <label for="ledger">Ledger — one line per row: <code>YYYY-MM-DD | amount | memo</code></label>
-    <textarea id="ledger" rows="4" style="width:100%"></textarea>
-    <label for="deductions">Landlord deductions — one line each: <code>label | amount | clauseSection | photoName</code></label>
-    <textarea id="deductions" rows="4" style="width:100%"></textarea>
-    <p style="display:flex;gap:10px;flex-wrap:wrap">
-      <button id="use-demo" type="button">Use demo file (labeled fixture)</button>
-      <button id="build-btn" type="button" style="font-weight:700">Build my pack</button>
-      <a href="receipt.html">Check a pack receipt →</a>
-    </p>
-    <p id="state-line" class="hash muted" role="status"></p>
-  </section>
-  <section aria-labelledby="dossier-h" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
-    <h2 id="dossier-h">2 · Your pack</h2>
-    <div id="dossier"><p class="muted">No pack yet. Add evidence, then Build my pack. Deterministic checks run with no AI key needed.</p></div>
-    <p><button id="export-btn" type="button">Export pack text</button></p>
-    <pre id="export-note" style="white-space:pre-wrap"></pre>
-  </section>
-  <section id="assistant" aria-labelledby="assistant-heading" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
-    <h2 id="assistant-heading">Ask BondBack</h2>
-    <p>I can check which deductions your evidence supports, build a cited pack, and ask the BondGuide peer about deadlines and itemization.</p>
-    <p class="muted">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-    <div id="agent-app">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels">
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-headline">The deposit you get back because your agent kept the receipts.</h1>
+      <p class="hero-sub">Lease, photos, and ledger stay in this tab. Code grades each deduction; the assistant words the result. AI is provided by default — bring your own key any time.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="build-btn">Build my pack</button>
+        <button type="button" class="btn btn-secondary" id="use-demo">Use demo file</button>
       </div>
-      <div data-ns-slot="settings"></div>
     </div>
   </section>
-  <p class="muted">Grades reflect provided evidence, not legal advice. Photo hashes cover names and notes in this build, not forensic proof. <a href="https://bondback-peer.pages.dev/">BondGuide peer →</a></p>
+  <section class="workspace-section" id="workspace" aria-label="Deposit recovery workspace">
+    <div class="container">
+      <div class="workspace-frame">
+        <div class="workspace-grid">
+          <div class="evidence-col">
+            <div>
+              <h2 class="col-heading">Evidence — stays in this tab</h2>
+              <div class="field-block">
+                <label class="field-label" for="lease"><span>Lease clauses</span><span class="field-meta">paste or file</span></label>
+                <textarea id="lease" class="paper-textarea" rows="5" placeholder="7. Cleaning and condition…"></textarea>
+                <label class="field-meta" for="lease-file">Lease file (.txt/.md) <input id="lease-file" type="file" accept=".txt,.md,.html"></label>
+              </div>
+            </div>
+            <div class="field-block">
+              <div class="field-label"><span>Photos</span><span class="field-meta" id="photos-note">none yet</span></div>
+              <div class="photo-grid" id="photo-tiles"></div>
+              <label class="upload-tile" for="photo-input" style="margin-top:8px;display:block;text-align:center;cursor:pointer">Add photo evidence (hashed in tab)<input id="photo-input" type="file" accept="image/*" multiple hidden></label>
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="ledger"><span>Ledger</span><span class="field-meta">YYYY-MM-DD | amount | memo</span></label>
+              <textarea id="ledger" class="paper-textarea" rows="4"></textarea>
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="deductions"><span>Landlord deductions</span><span class="field-meta">label | amount | clause | photo</span></label>
+              <textarea id="deductions" class="paper-textarea" rows="4"></textarea>
+            </div>
+            <p id="state-line" class="hash muted" role="status"></p>
+          </div>
+          <div class="dossier-col">
+            <h2 class="col-heading">Your pack</h2>
+            <div id="dossier" class="dossier-sheet">
+              <p class="muted">No pack yet. Add evidence, then Build my pack. Deterministic checks run with no AI key needed.</p>
+            </div>
+            <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button id="export-btn" type="button" class="btn btn-secondary">Export pack text</button>
+              <a href="receipt.html">Check a pack receipt →</a>
+            </p>
+            <pre id="export-note" style="white-space:pre-wrap"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="assistant-section" id="assistant" aria-labelledby="assistant-heading">
+    <div class="container">
+      <h2 id="assistant-heading" class="col-heading">Ask BondBack</h2>
+      <p>AI is provided by default via Otari (publisher-funded). Add your own key in settings any time to bring your own model — your key then goes only to the provider you choose.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
 </main>
+<footer class="footer-strip">
+  <div class="container footer-wrap">
+    <span class="footer-brand">BondBack</span>
+    <span class="footer-disclaimer">Grades reflect provided evidence, not legal advice. Photo hashes cover file bytes you upload in this tab. <a href="https://bondback-peer.pages.dev/">BondGuide peer →</a></span>
+  </div>
+</footer>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 </body>

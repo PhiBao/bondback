@@ -1,0 +1,6 @@
+name = "bondback-otari-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# OTARI_API_KEY is a Worker secret (wrangler secret put), never committed.
+# Set a hard spending cap on that key in Otari: this proxy is public.

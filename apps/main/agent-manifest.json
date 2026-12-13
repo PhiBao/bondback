@@ -16,8 +16,9 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://bondback-otari-proxy.kiter0211.workers.dev/v1",
     "mock": false,
+    "publisher_funded": true,
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": ["https://bondback-peer.pages.dev"],

@@ -9,36 +9,28 @@
 <link rel="stylesheet" href="assistant.css">
 </head>
 <body>
-<header style="max-width:760px;margin:0 auto;padding:28px 20px 8px">
-  <p class="hash muted">BONDBACK PEER · PUBLIC GUIDE</p>
-  <h1 style="font-size:32px;margin:6px 0">BondGuide</h1>
-  <p class="claim">Checklists and law sources other agents can ask about.</p>
-  <p class="muted">This site shares only public reads. It never receives your lease, photos, or pack. <a href="https://bondback-main.pages.dev/">Build your pack on BondBack →</a></p>
-</header>
-<main style="max-width:760px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:20px">
-  <section style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7" aria-labelledby="cl-h">
-    <h2 id="cl-h">Deposit checklist</h2>
-    <ol id="checklist"></ol>
-  </section>
-  <section style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7" aria-labelledby="law-h">
-    <h2 id="law-h">Law sources (starting points)</h2>
-    <ul id="law-sources"></ul>
-    <p class="muted">Your lease and local rules govern your deposit. These links are starting points, not legal advice.</p>
-  </section>
-  <section id="assistant" aria-labelledby="assistant-heading" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
-    <h2 id="assistant-heading">Ask BondGuide</h2>
+<header class="topbar"><div class="container topbar-inner">
+  <a href="./" class="brand"><span class="brand-name">BondGuide</span></a>
+  <p class="mono-note">BondBack peer · public reads only</p>
+</div></header>
+<main>
+  <section class="hero"><div class="container">
+    <h1 class="hero-headline">Checklists and law sources other agents can ask about.</h1>
+    <p class="hero-sub">This site shares only public reads. It never receives your lease, photos, or pack. <a href="https://bondback-main.pages.dev/">Build your pack on BondBack →</a></p>
+  </div></section>
+  <section class="workspace-section"><div class="container"><div class="workspace-frame"><div style="display:grid;gap:24px">
+    <div><h2 class="col-heading">Deposit checklist</h2><ol id="checklist"></ol></div>
+    <div><h2 class="col-heading">Law sources (starting points)</h2><ul id="law-sources"></ul>
+    <p class="muted">Your lease and local rules govern your deposit. These links are starting points, not legal advice.</p></div>
+  </div></div></div></section>
+  <section class="assistant-section" id="assistant" aria-labelledby="assistant-heading"><div class="container">
+    <h2 id="assistant-heading" class="col-heading">Ask BondGuide</h2>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-    <div id="agent-app">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels">
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-      </div>
-      <div data-ns-slot="settings"></div>
-    </div>
-    <p class="muted">Your messages go to the LLM provider you choose. Other agents calling this site run here on their visitor's key with only the public reads above.</p>
-  </section>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    <p class="muted">AI provided by default via Otari; bring your own key any time in settings.</p>
+  </div></section>
 </main>
+<footer class="footer-strip"><div class="container footer-wrap"><span class="footer-brand">BondGuide</span><span class="footer-disclaimer">Public guide only. No renter pack data is accepted here.</span></div></footer>
 <script type="module" src="peer.js"></script>
 <script type="module" src="site.js"></script>
 </body>

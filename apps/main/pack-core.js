@@ -16,6 +16,11 @@ export async function sha256Hex(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+export async function sha256BytesHex(bytes) {
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function parseClauses(leaseText) {
   const clauses = [];
   const lines = String(leaseText || "").split(/\r?\n/);
@@ -73,7 +78,7 @@ export async function gradeDeductions({ leaseText, photoTexts, ledger, deduction
   const bySection = new Map(clauses.map((c) => [String(c.section), c]));
   const photos = [];
   for (const p of photoTexts || []) {
-    photos.push({ name: p.name, hash: await sha256Hex(`${p.name}\n${p.text}`), takenNote: p.takenNote || "" });
+    photos.push({ name: p.name, hash: p.bytesHash || (await sha256Hex(`${p.name}\n${p.text || ""}`)), takenNote: p.takenNote || "" });
   }
   const depositPaid = (ledger || []).reduce((s, r) => (/deposit/i.test(r.memo) ? s + r.amountCents : s), 0);
   const findings = [];

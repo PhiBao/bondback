@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BondBack — Rental Deposit Recovery Pack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF6EE;
+      --sheet: #FFFFFF;
+      --footer-bg: #F1ECE2;
+      --ink: #1B2432;
+      --ink-hover: #2C3543;
+      --seal: #B3362B;
+      --allow: #BB9233;
+      --rule: #E5DDCB;
+      --rule-light: #E7E0D3;
+      --rule-sheet: #DDD5C7;
+      --rule-card: #DAD2C4;
+      --rule-tile: #E4DDD0;
+      --rule-upload: #E6DFD2;
+      --rule-footer: #E2DACB;
+      --muted: #777167;
+      --muted-label: #8A8175;
+      --muted-meta: #948B7C;
+      --muted-quote: #6F6557;
+      --muted-math: #5C5243;
+      --muted-hash: #625847;
+      --muted-disclaimer: #B9B0A3;
+
+      --font-serif: 'STIX Two Text', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius: 6px;
+      --radius-pill: 40px;
+      --radius-chip: 5px;
+      --shadow-dossier: 0 2px 8px rgba(27, 36, 50, 0.07);
+      --ease-clerk: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 37px;
+      }
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mono-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 36px;
+      text-align: left;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 56px 0 44px;
+      }
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin: 0 0 24px;
+      max-width: 780px;
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .hero-headline {
+        font-size: 44px;
+        line-height: 1.1;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--paper);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Workspace Frame */
+    .workspace-section {
+      padding-bottom: 48px;
+    }
+
+    .workspace-frame {
+      background-color: var(--paper);
+      border: 2px solid var(--rule);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .workspace-frame {
+        padding: 28px;
+      }
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 38% 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* Left Column: Evidence */
+    .evidence-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .col-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted-label);
+    }
+
+    .paper-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-tile);
+      border-radius: var(--radius);
+      resize: vertical;
+    }
+
+    .paper-textarea:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    /* Photos Upload Tiles */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .photo-tile {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-tile);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .photo-tile:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .photo-tile-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .photo-tile-head svg {
+      flex-shrink: 0;
+      color: var(--muted-label);
+    }
+
+    .photo-tile-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-hash {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-hash);
+      letter-spacing: 0.02em;
+    }
+
+    .upload-tile {
+      border: 1px dashed var(--rule-upload);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: transparent;
+      color: var(--muted-label);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      min-height: 68px;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .upload-tile:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Ledger & Deductions Inputs */
+    .ledger-card {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-tile);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .ledger-row + .ledger-row {
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .ledger-input {
+      width: 96px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 5px 8px;
+      border: 1px solid var(--rule-tile);
+      border-radius: 4px;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .deduction-list-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .deduction-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-tile);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .deduction-mini-amt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-math);
+    }
+
+    /* Right Column: Dossier Sheet */
+    .dossier-sheet {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-sheet);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-dossier);
+      padding: 24px 20px;
+      animation: sheetArrive 650ms var(--ease-clerk) both;
+    }
+
+    @media (min-width: 768px) {
+      .dossier-sheet {
+        padding: 32px 35px;
+      }
+    }
+
+    @keyframes sheetArrive {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dossier-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 16px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .dossier-title {
+        font-size: 34px;
+      }
+    }
+
+    .dossier-case-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-meta);
+    }
+
+    /* Figures Row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .figure-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .figure-label {
+      font-size: 12px;
+      color: var(--muted-meta);
+      font-weight: 500;
+    }
+
+    .figure-num {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .figure-num {
+        font-size: 48px;
+      }
+    }
+
+    .figure-num.is-refund {
+      color: var(--ink);
+    }
+
+    /* Deduction Rows */
+    .deductions-table {
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .deduction-row {
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .deduction-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 0;
+      display: grid;
+      grid-template-columns: 1fr auto auto 20px;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .deduction-trigger:hover .deduction-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .deduction-name {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .deduction-amount {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+      text-transform: uppercase;
+    }
+
+    .chip-allow {
+      background-color: var(--allow);
+    }
+
+    .chip-contest,
+    .chip-caution {
+      background-color: var(--seal);
+    }
+
+    .chevron {
+      color: var(--muted-label);
+      transition: transform 200ms ease;
+    }
+
+    .deduction-row[data-open="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .deduction-detail {
+      display: none;
+      padding: 0 0 18px;
+    }
+
+    .deduction-row[data-open="true"] .deduction-detail {
+      display: block;
+    }
+
+    .clause-card {
+      background-color: var(--paper);
+      border: 1px solid var(--rule-card);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .clause-card {
+        grid-template-columns: 150px 1fr;
+        gap: 20px;
+      }
+    }
+
+    .clause-source {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clause-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .clause-hash {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-hash);
+    }
+
+    .clause-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clause-quote {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-quote);
+      font-style: italic;
+    }
+
+    .clause-math {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted-math);
+    }
+
+    .law-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    /* Pack Hash Footer */
+    .pack-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pack-seal-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pack-hash-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-hash);
+      letter-spacing: 0.04em;
+    }
+
+    .pack-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--seal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Assistant Clerk Section on Paper */
+    .assistant-section {
+      padding-bottom: 56px;
+    }
+
+    .clerk-sheet {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-sheet);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+
+    @media (min-width: 768px) {
+      .clerk-sheet {
+        padding: 28px 35px;
+      }
+    }
+
+    .clerk-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .clerk-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .clerk-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .clerk-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .clerk-msg {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 680px;
+    }
+
+    .clerk-msg-assistant {
+      background-color: var(--paper);
+      border: 1px solid var(--rule-tile);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .clerk-msg-user {
+      background-color: var(--ink);
+      color: var(--paper);
+      align-self: flex-end;
+      font-size: 14px;
+    }
+
+    .clerk-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .clerk-input {
+      flex: 1;
+      padding: 11px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1px solid var(--rule-tile);
+      border-radius: var(--radius-pill);
+    }
+
+    .clerk-input:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    .clerk-send {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--ink);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .clerk-send:hover {
+      background-color: var(--ink-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer-wrap {
+      margin-top: auto;
+      padding: 0 12px 12px;
+    }
+
+    .footer-strip {
+      background-color: var(--footer-bg);
+      border-top: 1px solid var(--rule-footer);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-disclaimer {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-disclaimer);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slim Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="BondBack home">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <circle cx="15" cy="15" r="13.25" stroke="#B3362B" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="9.25" stroke="#B3362B" stroke-width="1.25"/>
+          <line x1="15" y1="11.5" x2="15" y2="18.5" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+          <line x1="11.5" y1="15" x2="18.5" y2="15" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">BondBack</span>
+      </a>
+      <p class="mono-note">AI courtesy of Otari</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-headline">The deposit you get back because your agent kept the receipts.</h1>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-build">Build my pack</button>
+          <button type="button" class="btn btn-secondary" id="btn-demo">Use demo file</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <section class="workspace-section" id="workspace" aria-label="Deposit recovery workspace">
+      <div class="container">
+        <div class="workspace-frame">
+          <div class="workspace-grid">
+
+            <!-- Left Column (38%): Evidence -->
+            <div class="evidence-col">
+              <div>
+                <h2 class="col-heading">Evidence</h2>
+                <div class="field-block">
+                  <label class="field-label" for="lease-input">
+                    <span>Lease clauses</span>
+                    <span class="field-meta">Lease_Agreement.pdf</span>
+                  </label>
+                  <textarea id="lease-input" class="paper-textarea" rows="4">Clause 7: Tenant shall leave the premises broom-clean upon vacating.
+Clause 11: Tenant must return the premises in the same condition as received, ordinary wear and tear excepted.</textarea>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <span>Photos</span>
+                  <span class="field-meta" id="photo-count">2 verified</span>
+                </div>
+                <div class="photo-grid" id="photo-grid">
+                  <div class="photo-tile">
+                    <div class="photo-tile-head">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <circle cx="8.5" cy="10.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 19"/>
+                      </svg>
+                      <span class="photo-tile-name">moveout_wall.jpg</span>
+                    </div>
+                    <span class="photo-hash">sha256:4a9c…e102</span>
+                  </div>
+                  <div class="photo-tile">
+                    <div class="photo-tile-head">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <circle cx="8.5" cy="10.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 19"/>
+                      </svg>
+                      <span class="photo-tile-name">kitchen_clean.jpg</span>
+                    </div>
+                    <span class="photo-hash">sha256:9f21…7b84</span>
+                  </div>
+                  <button type="button" class="upload-tile" id="btn-add-photo" style="grid-column: span 2;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Add photo evidence</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <span>Ledger</span>
+                  <span class="field-meta">USD</span>
+                </div>
+                <div class="ledger-card">
+                  <div class="ledger-row">
+                    <label for="deposit-input">Security deposit held</label>
+                    <input id="deposit-input" class="ledger-input" type="number" min="0" step="10" value="1500">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <span>Deductions</span>
+                  <span class="field-meta">3 items</span>
+                </div>
+                <div class="deduction-list-mini">
+                  <div class="deduction-mini-item">
+                    <span>Cleaning</span>
+                    <span class="deduction-mini-amt">$180</span>
+                  </div>
+                  <div class="deduction-mini-item">
+                    <span>Wall paint repair</span>
+                    <span class="deduction-mini-amt">$250</span>
+                  </div>
+                  <div class="deduction-mini-item">
+                    <span>Missing key</span>
+                    <span class="deduction-mini-amt">$40</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column (62%): Pack Dossier -->
+            <article class="dossier-sheet" aria-label="Deposit Recovery Dossier">
+              <div class="dossier-header">
+                <h2 class="dossier-title">Deposit Recovery Dossier</h2>
+                <span class="dossier-case-id">FILE #2026-041</span>
+              </div>
+
+              <!-- Serif Numerals -->
+              <div class="figures-grid">
+                <div class="figure-item">
+                  <span class="figure-label">Deposit</span>
+                  <span class="figure-num" id="fig-deposit">$1,500</span>
+                </div>
+                <div class="figure-item">
+                  <span class="figure-label">Deducted</span>
+                  <span class="figure-num" id="fig-deducted">-$470</span>
+                </div>
+                <div class="figure-item">
+                  <span class="figure-label">Refund</span>
+                  <span class="figure-num is-refund" id="fig-refund">$1,030</span>
+                </div>
+              </div>
+
+              <!-- Expandable Deduction Rows -->
+              <div class="deductions-table" id="deductions-table">
+                <!-- Row 1: Cleaning -->
+                <div class="deduction-row" data-open="false">
+                  <button type="button" class="deduction-trigger" aria-expanded="false">
+                    <span class="deduction-name">Cleaning</span>
+                    <span class="deduction-amount">$180</span>
+                    <span class="chip chip-allow">ALLOW</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </button>
+                  <div class="deduction-detail">
+                    <div class="clause-card">
+                      <div class="clause-source">
+                        <span class="clause-tag">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                          </svg>
+                          Clause 7
+                        </span>
+                        <span class="clause-hash">photo:9f21…7b84</span>
+                      </div>
+                      <div class="clause-body">
+                        <p class="clause-quote">“Tenant shall leave the premises broom-clean upon vacating.”</p>
+                        <p class="clause-math">$180 charged · matches standard 3-hour turnover invoice.</p>
+                        <a href="#law-cleaning" class="law-link" onclick="return false;">RCRA § 9.312(1)</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Wall paint repair (open by default) -->
+                <div class="deduction-row" data-open="true">
+                  <button type="button" class="deduction-trigger" aria-expanded="true">
+                    <span class="deduction-name">Wall paint repair</span>
+                    <span class="deduction-amount">$250</span>
+                    <span class="chip chip-contest">CONTEST</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </button>
+                  <div class="deduction-detail">
+                    <div class="clause-card">
+                      <div class="clause-source">
+                        <span class="clause-tag">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                          </svg>
+                          Clause 11
+                        </span>
+                        <span class="clause-hash">photo:4a9c…e102</span>
+                      </div>
+                      <div class="clause-body">
+                        <p class="clause-quote">“Tenant must return the premises in the same condition as received, ordinary wear and tear excepted.”</p>
+                        <p class="clause-math">$250 charged · exceeds ordinary wear threshold after 24-month tenancy ($0 allowable).</p>
+                        <a href="#law-paint" class="law-link" onclick="return false;">RCRA § 9.312(2)</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3: Missing key -->
+                <div class="deduction-row" data-open="false">
+                  <button type="button" class="deduction-trigger" aria-expanded="false">
+                    <span class="deduction-name">Missing key</span>
+                    <span class="deduction-amount">$40</span>
+                    <span class="chip chip-caution">CAUTION</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </button>
+                  <div class="deduction-detail">
+                    <div class="clause-card">
+                      <div class="clause-source">
+                        <span class="clause-tag">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                          </svg>
+                          Clause 14
+                        </span>
+                        <span class="clause-hash">no photo attached</span>
+                      </div>
+                      <div class="clause-body">
+                        <p class="clause-quote">“All keys and fobs must be returned at handover.”</p>
+                        <p class="clause-math">$40 charged · request locksmith receipt; standard duplicate averages $8–$15.</p>
+                        <a href="#law-key" class="law-link" onclick="return false;">RCRA § 9.312(4)</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pack Hash Footer with Seal -->
+              <div class="pack-footer">
+                <div class="pack-seal-group">
+                  <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                    <circle cx="15" cy="15" r="13.25" stroke="#B3362B" stroke-width="1.5"/>
+                    <circle cx="15" cy="15" r="9.25" stroke="#B3362B" stroke-width="1.25"/>
+                    <line x1="15" y1="11.5" x2="15" y2="18.5" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+                    <line x1="11.5" y1="15" x2="18.5" y2="15" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+                  </svg>
+                  <span class="pack-hash-text" id="pack-hash">PACK 8F42A1 · VERIFIED</span>
+                </div>
+                <span class="pack-status">Ready for agent</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courteous Clerk Assistant on Paper -->
+    <section class="assistant-section" aria-label="Lease clerk assistant">
+      <div class="container">
+        <div class="clerk-sheet">
+          <div class="clerk-header">
+            <h2 class="clerk-title">Lease Clerk</h2>
+            <span class="clerk-role">File review desk</span>
+          </div>
+          <div class="clerk-messages" id="clerk-messages" aria-live="polite">
+            <div class="clerk-msg clerk-msg-assistant">
+              Good afternoon. Your wall paint charge of $250 is marked Contest under Clause 11. Would you like a short demand letter citing RCRA § 9.312(2)?
+            </div>
+          </div>
+          <form class="clerk-form" id="clerk-form">
+            <label for="clerk-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Ask the lease clerk</label>
+            <input id="clerk-input" class="clerk-input" type="text" placeholder="Ask about a clause, deduction, or letter..." autocomplete="off">
+            <button type="submit" class="clerk-send" aria-label="Send message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Disclaimer -->
+  <div class="footer-wrap">
+    <footer class="footer-strip">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <circle cx="15" cy="15" r="13.25" stroke="#B3362B" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="9.25" stroke="#B3362B" stroke-width="1.25"/>
+          <line x1="15" y1="11.5" x2="15" y2="18.5" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+          <line x1="11.5" y1="15" x2="18.5" y2="15" stroke="#B3362B" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <span>© 2026 BondBack</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#terms" onclick="return false;">Terms</a>
+        <a href="#privacy" onclick="return false;">Privacy</a>
+        <a href="#contact" onclick="return false;">Contact</a>
+      </nav>
+      <p class="footer-disclaimer">For educational purposes only. Not legal advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const depositInput = document.getElementById('deposit-input');
+      const figDeposit = document.getElementById('fig-deposit');
+      const figDeducted = document.getElementById('fig-deducted');
+      const figRefund = document.getElementById('fig-refund');
+      const packHash = document.getElementById('pack-hash');
+      const totalDeducted = 470;
+
+      function formatUSD(n) {
+        return '$' + Math.max(0, Number(n) || 0).toLocaleString('en-US');
+      }
+
+      function updateTotals() {
+        const dep = Math.max(0, Number(depositInput.value) || 0);
+        const refund = Math.max(0, dep - totalDeducted);
+        figDeposit.textContent = formatUSD(dep);
+        figDeducted.textContent = '-' + formatUSD(totalDeducted);
+        figRefund.textContent = formatUSD(refund);
+        const code = ((dep * 31 + totalDeducted * 17) % 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+        packHash.textContent = 'PACK ' + code + ' · VERIFIED';
+      }
+
+      depositInput.addEventListener('input', updateTotals);
+
+      // Expandable deduction rows
+      document.querySelectorAll('.deduction-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.deduction-row');
+          const isOpen = row.getAttribute('data-open') === 'true';
+          row.setAttribute('data-open', String(!isOpen));
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      // Hero actions
+      document.getElementById('btn-build').addEventListener('click', function () {
+        const lease = document.getElementById('lease-input');
+        document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () { lease.focus(); }, 350);
+      });
+
+      document.getElementById('btn-demo').addEventListener('click', function () {
+        depositInput.value = 1500;
+        updateTotals();
+        document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Add photo evidence tile
+      let extraPhotos = 0;
+      const photoGrid = document.getElementById('photo-grid');
+      const addPhotoBtn = document.getElementById('btn-add-photo');
+      const photoCount = document.getElementById('photo-count');
+
+      addPhotoBtn.addEventListener('click', function () {
+        extraPhotos += 1;
+        const hash = Math.random().toString(16).slice(2, 6) + '…' + Math.random().toString(16).slice(2, 6);
+        const tile = document.createElement('div');
+        tile.className = 'photo-tile';
+        tile.innerHTML =
+          '<div class="photo-tile-head">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect x="3" y="5" width="18" height="14" rx="2"/>' +
+              '<circle cx="8.5" cy="10.5" r="1.5"/>' +
+              '<polyline points="21 15 16 10 5 19"/>' +
+            '</svg>' +
+            '<span class="photo-tile-name">handover_' + extraPhotos + '.jpg</span>' +
+          '</div>' +
+          '<span class="photo-hash">sha256:' + hash + '</span>';
+        photoGrid.insertBefore(tile, addPhotoBtn);
+        photoCount.textContent = (2 + extraPhotos) + ' verified';
+      });
+
+      // Clerk chat
+      const clerkForm = document.getElementById('clerk-form');
+      const clerkInput = document.getElementById('clerk-input');
+      const clerkMessages = document.getElementById('clerk-messages');
+
+      clerkForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = clerkInput.value.trim();
+        if (!text) return;
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'clerk-msg clerk-msg-user';
+        userMsg.textContent = text;
+        clerkMessages.appendChild(userMsg);
+        clerkInput.value = '';
+
+        setTimeout(function () {
+          const reply = document.createElement('div');
+          reply.className = 'clerk-msg clerk-msg-assistant';
+          reply.textContent = 'Noted. I have referenced Clause 11 and your verified photo hashes in the dossier. You may request an itemized receipt for the $40 key fee alongside your $250 paint objection.';
+          clerkMessages.appendChild(reply);
+        }, 280);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // BondBack page object. Buttons and agent actions call the same methods.
 // Guarded: importing under Node (tests) must not require a DOM.
-import { gradeDeductions, sealPack, packToMarkdown, fmtMoney } from "./pack-core.js";
+import { gradeDeductions, sealPack, packToMarkdown, fmtMoney, sha256BytesHex } from "./pack-core.js";
 
 export const DEMO = {
   leaseText: [
@@ -65,6 +65,24 @@ export class BondBackPage {
     this.state.findings = null; this.state.pack = null; this.state.prepared = null;
     const v = this.bump();
     return { ok: true, version: v, state: this.getState() };
+  }
+  async addPhotoFiles(files) {
+    const added = [];
+    for (const f of files || []) {
+      const bytes = await f.arrayBuffer();
+      const bytesHash = await sha256BytesHex(bytes);
+      const entry = { name: f.name, text: "", bytesHash, takenNote: "uploaded in tab", thumbUrl: typeof URL !== "undefined" && URL.createObjectURL ? URL.createObjectURL(f) : null };
+      this.state.photos.push(entry);
+      added.push({ name: entry.name, hash: entry.bytesHash });
+    }
+    this.state.findings = null; this.state.pack = null;
+    this.bump();
+    return { ok: true, added, photoNames: this.state.photos.map((p) => p.name) };
+  }
+  removePhoto(name) {
+    this.state.photos = this.state.photos.filter((p) => p.name !== name);
+    this.state.findings = null; this.state.pack = null; this.bump();
+    return { ok: true, photoNames: this.state.photos.map((p) => p.name) };
   }
   useDemo() {
     this.setEvidence({ leaseText: DEMO.leaseText, photos: DEMO.photos, ledgerText: DEMO.ledgerText, deductionsText: DEMO.deductionsText });
@@ -133,25 +151,29 @@ if (typeof document !== "undefined") {
     const d = $("dossier"); if (!d) return;
     const f = App.page.state.findings;
     if (!f) { d.innerHTML = `<p class="muted">No pack yet. Add evidence, then Build my pack. Deterministic checks run with no AI key needed.</p>`; return; }
-    const rows = f.findings.map((x) => `<article class="row"><h3>${x.label} — ${fmtMoney(x.amountCents)} <span class="grade g-${x.grade}">${x.grade}</span></h3><p>${x.why.join(" ")}</p><p class="muted">${x.clauseRef ? `Clause ${x.clauseRef.section}: ${x.clauseRef.quote}` : "No clause found in provided text."}</p>${x.photoRef ? `<p class="hash">photo ${x.photoRef.name} sha256:${x.photoRef.hash.slice(0, 16)}…</p>` : ""}</article>`).join("");
-    d.innerHTML = `<p><strong>Deposit ${fmtMoney(f.depositPaidCents)}</strong> · deducted ${fmtMoney(f.totalDeductedCents)} · refund math ${f.refundDueCents === null ? "unknown" : fmtMoney(f.refundDueCents)}</p>${rows}<p class="hash">pack ${App.page.state.pack?.packHash || "(build to seal)"}</p>`;
+    const rows = f.findings.map((x) => `<article class="deduction-row"><div class="deduction-trigger"><span class="deduction-name">${x.label}</span><span class="chip chip-${x.grade.toLowerCase()}">${x.grade}</span><span class="deduction-amount">${fmtMoney(x.amountCents)}</span></div><div class="deduction-detail"><p>${x.why.join(" ")}</p><p class="clause-quote">${x.clauseRef ? `Clause ${x.clauseRef.section}: ${x.clauseRef.quote}` : "No clause found in provided text."}</p>${x.photoRef ? `<p class="clause-hash">photo ${x.photoRef.name} sha256:${x.photoRef.hash}</p>` : `<p class="clause-math">no photo matched</p>`}</div></article>`).join("");
+    d.innerHTML = `<div class="figures-grid"><div class="figure-item"><span class="figure-num">${fmtMoney(f.depositPaidCents)}</span><span class="figure-label">Deposit paid</span></div><div class="figure-item"><span class="figure-num">${fmtMoney(f.totalDeductedCents)}</span><span class="figure-label">Deducted</span></div><div class="figure-item"><span class="figure-num">${f.refundDueCents === null ? "—" : fmtMoney(f.refundDueCents)}</span><span class="figure-label">Refund math</span></div></div>${rows}<p class="clause-hash">pack ${App.page.state.pack?.packHash || "(build to seal)"}</p>`;
   };
   const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
   on("use-demo", "click", () => { App.page.useDemo(); syncInputs(); render(); });
   on("build-btn", "click", async () => { collect(); await App.page.buildPack(); render(); });
   on("export-btn", "click", () => { collect(); const r = App.page.exportPack(); const t = $("export-note"); if (t) t.textContent = r.ok ? r.text : r.reason; });
   function collect() {
-    const photos = DEMO.photos; // demo photos stand in for uploads; typed names keep the flow honest in tests
     App.page.setEvidence({
-      leaseText: $("lease")?.value ?? "", photos,
+      leaseText: $("lease")?.value ?? "",
       ledgerText: $("ledger")?.value ?? "", deductionsText: $("deductions")?.value ?? "",
     });
   }
+  on("lease-file", "change", async (e) => { const f = e.target.files?.[0]; if (f && $("lease")) { $("lease").value = await f.text(); collect(); render(); } });
+  on("photo-input", "change", async (e) => { await App.page.addPhotoFiles([...(e.target.files || [])]); syncInputs(); render(); });
   function syncInputs() {
     if ($("lease")) $("lease").value = App.page.state.leaseText;
     if ($("ledger")) $("ledger").value = App.page.state.ledgerText;
     if ($("deductions")) $("deductions").value = App.page.state.deductionsText;
-    if ($("photos-note")) $("photos-note").textContent = `Photos: ${App.page.state.photos.map((p) => p.name).join(", ") || "none (demo uses kitchen-moveout.jpg, wall-scrape.jpg)"}`;
+    if ($("photos-note")) $("photos-note").textContent = `Photos in tab: ${App.page.state.photos.map((p) => p.name).join(", ") || "none yet — upload or Use demo file"}`;
+    const tiles = $("photo-tiles");
+    if (tiles) tiles.innerHTML = App.page.state.photos.map((p) => `<figure class="photo-tile">${p.thumbUrl ? `<img src="${p.thumbUrl}" alt="">` : ""}<figcaption>${p.name}<br><span class="hash">${(p.bytesHash || "").slice(0, 12)}…</span> <button type="button" data-remove="${p.name}">Remove</button></figcaption></figure>`).join("");
+    tiles?.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => { App.page.removePhoto(b.dataset.remove); syncInputs(); render(); }));
   }
   render();
 }

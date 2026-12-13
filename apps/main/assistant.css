@@ -1,0 +1,3 @@
+/* Assistant section — scoped under #agent-app. Tokens from styles.css. */
+#agent-app{--ns-primary:#1B2432;--ns-accent:#B3362B;--ns-bg:#FAF6EE;--ns-panel:#FFFDF7}
+#agent-app .ns-msg{border:1px solid var(--line)}

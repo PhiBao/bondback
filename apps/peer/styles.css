@@ -1,0 +1,18 @@
+/* BondGuide (peer) tokens — mirrors main paper system. See build/DESIGN.md */
+:root{
+  --paper:#FAF6EE; --ink:#1B2432; --seal:#B3362B; --muted:#6B7280; --line:#E5DDCB;
+  --ok:#1F7A4D; --warn:#9A6A00; --contest:#B3362B;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --radius:6px; --radius-pill:999px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+body{margin:0;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);line-height:1.3}
+.claim{font-family:var(--serif);font-size:20px;line-height:1.5}
+.hash,cite,code{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

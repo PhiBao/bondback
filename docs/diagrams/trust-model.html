@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BondBack trust model</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-paper:#FAF6EE;--color-ink:#1B2432;--color-muted:#6B7280;--color-accent:#B3362B;--font-sans:'Geist',system-ui,sans-serif;--font-serif:'Instrument Serif',Georgia,serif;--font-mono:'Geist Mono',ui-monospace,monospace}
+body{font-family:var(--font-sans);background:var(--color-paper);color:var(--color-ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{max-width:1200px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:var(--font-mono);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);margin-bottom:.5rem}
+h1{font-family:var(--font-serif);font-size:clamp(1.5rem,2.4vw + .75rem,2rem);font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--color-ink);margin-bottom:1.5rem}
+svg{width:100%;min-width:960px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Architecture · Trust boundary</p>
+<h1>What crosses the boundary, and what never does</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="trust-title trust-desc">
+<title id="trust-title">BondBack trust model</title>
+<desc id="trust-desc">Only a short consented request and situation category may leave the browser for the peer; keys, lease and photo bulk, and personal identifiers stay inside.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B7280"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B3362B"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2E5AA8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAF6EE"/>
+<line x1="380" y1="180" x2="300" y2="180" stroke="#B3362B" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="304" y="154" width="64" height="14" rx="2" fill="#FAF6EE"/><text x="336" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">CONSENT</text>
+<line x1="660" y1="180" x2="580" y2="180" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="580" y="154" width="72" height="14" rx="2" fill="#FAF6EE"/><text x="616" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">BLOCKED</text>
+<g><rect x="40" y="110" width="260" height="140" rx="6" fill="#FAF6EE"/><rect x="40" y="110" width="260" height="140" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="48" y="116" width="44" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="70" y="125" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">ALLOW</text><text x="170" y="156" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">May cross</text><text x="170" y="182" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">request text · category</text><text x="170" y="204" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">peer answer + hashes</text></g>
+<g><rect x="380" y="110" width="200" height="140" rx="6" fill="#FAF6EE"/><rect x="380" y="110" width="200" height="140" rx="6" fill="#FFFDF7" stroke="#B3362B" stroke-width="1.2"/><rect x="388" y="116" width="48" height="12" rx="2" fill="none" stroke="rgba(179,54,43,0.45)" stroke-width="0.8"/><text x="412" y="125" fill="#B3362B" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">BROWSER</text><text x="480" y="156" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Your tab</text><text x="480" y="182" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">evidence · keys · pack</text><text x="480" y="204" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">runtime owns consent</text></g>
+<g><rect x="660" y="110" width="260" height="140" rx="6" fill="#FAF6EE"/><rect x="660" y="110" width="260" height="140" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="668" y="116" width="44" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="690" y="125" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">DENY</text><text x="790" y="156" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Never crosses</text><text x="790" y="182" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">LLM key · lease bulk</text><text x="790" y="204" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">names · emails · codes</text></g>
+<text x="480" y="300" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">FAIL CLOSED · UNKNOWN OUTCOMES NEVER AUTO-RETRIED</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

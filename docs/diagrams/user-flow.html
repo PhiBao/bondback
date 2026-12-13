@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BondBack user flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-paper:#FAF6EE;--color-ink:#1B2432;--color-muted:#6B7280;--color-accent:#B3362B;--font-sans:'Geist',system-ui,sans-serif;--font-serif:'Instrument Serif',Georgia,serif;--font-mono:'Geist Mono',ui-monospace,monospace}
+body{font-family:var(--font-sans);background:var(--color-paper);color:var(--color-ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{max-width:1200px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:var(--font-mono);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);margin-bottom:.5rem}
+h1{font-family:var(--font-serif);font-size:clamp(1.5rem,2.4vw + .75rem,2rem);font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--color-ink);margin-bottom:1.5rem}
+svg{width:100%;min-width:960px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Process · BondBack design bank</p>
+<h1>Scattered evidence becomes one sealed, checkable pack</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">BondBack user flow</title>
+<desc id="flow-desc">Evidence in the tab is graded by deterministic code into a sealed dossier, optionally verified by a consent peer, then exported and re-verified.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B7280"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B3362B"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2E5AA8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAF6EE"/>
+<line x1="196" y1="180" x2="228" y2="180" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="196" y="154" width="52" height="14" rx="2" fill="#FAF6EE"/><text x="222" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">GRADE</text>
+<line x1="380" y1="180" x2="412" y2="180" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="380" y="154" width="44" height="14" rx="2" fill="#FAF6EE"/><text x="402" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">SEAL</text>
+<line x1="564" y1="180" x2="596" y2="180" stroke="#B3362B" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="564" y="154" width="64" height="14" rx="2" fill="#FAF6EE"/><text x="596" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">CONSENT</text>
+<line x1="748" y1="180" x2="780" y2="180" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="748" y="154" width="60" height="14" rx="2" fill="#FAF6EE"/><text x="778" y="165" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">EXPORT</text>
+<g><rect x="24" y="124" width="172" height="112" rx="6" fill="#FAF6EE"/><rect x="24" y="124" width="172" height="112" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="32" y="130" width="36" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="50" y="139" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">INPUT</text><text x="110" y="174" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Evidence</text><text x="110" y="192" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">lease · photos · ledger</text></g>
+<g><rect x="208" y="124" width="172" height="112" rx="6" fill="#FAF6EE"/><rect x="208" y="124" width="172" height="112" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="216" y="130" width="36" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="234" y="139" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">CODE</text><text x="294" y="174" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Code checks</text><text x="294" y="192" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">clause · photo · math</text></g>
+<g><rect x="392" y="124" width="172" height="112" rx="6" fill="#FAF6EE"/><rect x="392" y="124" width="172" height="112" rx="6" fill="#FFFDF7" stroke="#B3362B" stroke-width="1.2"/><rect x="400" y="130" width="36" height="12" rx="2" fill="none" stroke="rgba(179,54,43,0.45)" stroke-width="0.8"/><text x="418" y="139" fill="#B3362B" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">SEAL</text><text x="478" y="174" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Sealed pack</text><text x="478" y="192" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">SHA-256 · cited rows</text></g>
+<g><rect x="576" y="124" width="172" height="112" rx="6" fill="#FAF6EE"/><rect x="576" y="124" width="172" height="112" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="584" y="130" width="44" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="606" y="139" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">PEER</text><text x="662" y="174" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Peer verify</text><text x="662" y="192" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">BondGuide · consent</text></g>
+<g><rect x="760" y="124" width="172" height="112" rx="6" fill="#FAF6EE"/><rect x="760" y="124" width="172" height="112" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/><rect x="768" y="130" width="44" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="790" y="139" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text><text x="846" y="174" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Export + check</text><text x="846" y="192" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">send yourself · re-verify</text></g>
+<text x="480" y="296" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">NO KEY NEEDED FOR GRADING · CHAT USES FUNDED DEFAULT OR BYOK</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

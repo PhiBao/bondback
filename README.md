@@ -11,7 +11,19 @@ Try it in 60 seconds:
 
 Proof: [manifest](https://bondback-main.pages.dev/agent-manifest.json) · [network](https://bondback-main.pages.dev/bondback.network.json) · [peer manifest](https://bondback-peer.pages.dev/agent-manifest.json) · validator output and consent traces in `spike/PEER_LOG.md` · receipt re-verification at https://bondback-main.pages.dev/receipt.html
 
-Diagrams: [architecture](docs/diagrams/architecture.svg) · [user flow](docs/diagrams/user-flow.svg) · [trust model](docs/diagrams/trust-model.svg)
+### How it works
+
+![BondBack architecture: visitor browser calls the funded Otari proxy by default or Otari directly with a visitor key, calls BondGuide peer only after consent; NANDA Index provides discovery](docs/diagrams/architecture.svg)
+
+*Architecture — funded by default (proxy holds the secret), BYOK optional, peer by consent. [Open full diagram](docs/diagrams/architecture.html)*
+
+![BondBack flow: evidence to code checks to sealed pack to peer verify to export](docs/diagrams/user-flow.svg)
+
+*Flow — scattered evidence becomes one sealed, checkable pack. Grading needs no key. [Open full diagram](docs/diagrams/user-flow.html)*
+
+![BondBack trust model: request text and situation category may cross after consent; keys, lease bulk, names and emails never cross](docs/diagrams/trust-model.svg)
+
+*Trust — only a short consented request + situation category leaves the tab. [Open full diagram](docs/diagrams/trust-model.html)*
 
 ## Product
 

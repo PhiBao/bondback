@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BondBack architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-paper:#FAF6EE;--color-ink:#1B2432;--color-muted:#6B7280;--color-accent:#B3362B;--font-sans:'Geist',system-ui,sans-serif;--font-serif:'Instrument Serif',Georgia,serif;--font-mono:'Geist Mono',ui-monospace,monospace}
+body{font-family:var(--font-sans);background:var(--color-paper);color:var(--color-ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{max-width:1200px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:var(--font-mono);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);margin-bottom:.5rem}
+h1{font-family:var(--font-serif);font-size:clamp(1.5rem,2.4vw + .75rem,2rem);font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--color-ink);margin-bottom:1.5rem}
+svg{width:100%;min-width:960px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Architecture · BondBack design bank</p>
+<h1>Two origins, one browser: funded by default, peer by consent</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">BondBack architecture</title>
+<desc id="arch-desc">Visitor browser runs the renter site, calls a funded Otari proxy by default or Otari directly with a visitor key, and calls the BondGuide peer only after consent; NANDA Index provides discovery.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B7280"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B3362B"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2E5AA8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAF6EE"/>
+<!-- zones -->
+<rect x="24" y="150" width="252" height="156" rx="8" fill="rgba(27,36,50,0.02)" stroke="rgba(27,36,50,0.12)" stroke-width="0.8"/>
+<rect x="36" y="154" width="132" height="12" rx="2" fill="#FAF6EE"/>
+<text x="102" y="163" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.14em">VISITOR BROWSER</text>
+<rect x="348" y="20" width="588" height="380" rx="8" fill="rgba(27,36,50,0.02)" stroke="rgba(27,36,50,0.12)" stroke-width="0.8"/>
+<rect x="360" y="24" width="84" height="12" rx="2" fill="#FAF6EE"/>
+<text x="402" y="33" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.14em">EXTERNAL</text>
+<!-- arrows (before boxes) -->
+<path d="M150,196 V88 Q150,80 158,80 H472 Q480,80 480,88 V120" fill="none" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<rect x="268" y="58" width="92" height="14" rx="2" fill="#FAF6EE"/><text x="314" y="69" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">FUNDED CHAT</text>
+<path d="M150,260 V332 Q150,340 158,340 H472 Q480,340 480,332" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="268" y="318" width="76" height="14" rx="2" fill="#FAF6EE"/><text x="306" y="329" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">BYOK OPT.</text>
+<line x1="276" y1="228" x2="692" y2="228" stroke="#B3362B" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="428" y="202" width="112" height="14" rx="2" fill="#FAF6EE"/><text x="484" y="213" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">CONSENT PEER</text>
+<line x1="810" y1="332" x2="810" y2="276" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="822" y="298" width="88" height="14" rx="2" fill="#FAF6EE"/><text x="866" y="309" fill="#6B7280" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle">DISCOVER</text>
+<!-- nodes -->
+<g>
+<rect x="40" y="180" width="220" height="96" rx="6" fill="#FAF6EE"/><rect x="40" y="180" width="220" height="96" rx="6" fill="#FFFDF7" stroke="#B3362B" stroke-width="1.2"/>
+<rect x="48" y="186" width="36" height="12" rx="2" fill="none" stroke="rgba(179,54,43,0.45)" stroke-width="0.8"/><text x="66" y="195" fill="#B3362B" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+<text x="150" y="226" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">BondBack</text>
+<text x="150" y="244" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">evidence stays in tab</text>
+</g>
+<g>
+<rect x="380" y="52" width="200" height="68" rx="6" fill="#FAF6EE"/><rect x="380" y="52" width="200" height="68" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/>
+<rect x="388" y="58" width="30" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="403" y="67" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+<text x="480" y="94" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Otari proxy</text>
+<text x="480" y="110" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">funded · secret server-side</text>
+</g>
+<g>
+<rect x="380" y="332" width="200" height="68" rx="6" fill="#FAF6EE"/><rect x="380" y="332" width="200" height="68" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/>
+<rect x="388" y="338" width="30" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="403" y="347" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+<text x="480" y="374" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Otari direct</text>
+<text x="480" y="390" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">BYOK · visitor key</text>
+</g>
+<g>
+<rect x="700" y="180" width="220" height="96" rx="6" fill="#FAF6EE"/><rect x="700" y="180" width="220" height="96" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/>
+<rect x="708" y="186" width="40" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="728" y="195" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">PEER</text>
+<text x="810" y="226" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">BondGuide</text>
+<text x="810" y="244" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">public reads · 2nd origin</text>
+</g>
+<g>
+<rect x="700" y="332" width="220" height="68" rx="6" fill="#FAF6EE"/><rect x="700" y="332" width="220" height="68" rx="6" fill="#FFFDF7" stroke="#D8CFBC" stroke-width="1"/>
+<rect x="708" y="338" width="48" height="12" rx="2" fill="none" stroke="rgba(27,36,50,0.35)" stroke-width="0.8"/><text x="732" y="347" fill="#6B7280" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">INDEX</text>
+<text x="810" y="374" fill="#1B2432" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">NANDA Index</text>
+<text x="810" y="390" fill="#6B7280" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">discovery · verify</text>
+</g>
+</svg>
+</div>
+</div>
+</body>
+</html>

@@ -1,13 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pack Verify — BondBack community tool</title><link rel="icon" href="data:,"></head>
-<body style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:system-ui,sans-serif;background:#FAF6EE;color:#1B2432">
-<h1>Pack Verify</h1>
-<p>Community tool from BondBack. Paste an exported BondBack pack (Markdown with the structured JSON block). Recomputes the canonical SHA-256 and reports grade rows. Sends nothing anywhere; runs entirely in your browser with no AI key needed.</p>
-<label for="pack">Pack text</label>
-<textarea id="pack" rows="14" style="width:100%"></textarea>
-<p><button id="verify-btn" type="button">Verify pack</button></p>
-<pre id="out" role="status"></pre>
-<p>Checks: pack hash recomputation, finding grades present (ALLOW/CAUTION/CONTEST), clause/photo references present, sources attached. Limits: verifies integrity of the pack you paste, not the truth of the underlying lease/photos, and not legal validity.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pack Verify — BondBack community tool</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../../apps/main/styles.css"></head>
+<body>
+<header class="topbar"><div class="container topbar-inner"><span class="brand"><span class="brand-name">Pack Verify</span></span><p class="mono-note">BondBack community tool · no key needed</p></div></header>
+<main><section class="hero"><div class="container">
+<h1 class="hero-headline" style="font-size:34px">Verify a BondBack pack</h1>
+<p class="hero-sub">Paste an exported pack (Markdown with the structured JSON block). Recomputes the canonical SHA-256 and lists grade rows. Sends nothing anywhere; runs entirely in your browser.</p>
+</div></section>
+<section class="workspace-section"><div class="container"><div class="workspace-frame">
+<label class="field-label" for="pack"><span>Pack text</span></label>
+<textarea id="pack" class="paper-textarea" rows="14" placeholder="Paste a BondBack export here…"></textarea>
+<p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px">
+<button id="verify-btn" type="button" class="btn btn-primary">Verify pack</button>
+<a href="https://bondback-main.pages.dev/" class="btn btn-secondary">← BondBack</a>
+</p>
+<pre id="out" role="status" style="white-space:pre-wrap"></pre>
+<p class="muted">Checks: pack hash recomputation, grades present (ALLOW/CAUTION/CONTEST), clause/photo references, sources attached. Limits: integrity of the pasted pack only — not truth of underlying documents, not legal validity.</p>
+</div></div></section></main>
+<footer class="footer-strip"><div class="container footer-wrap"><span class="footer-brand">Pack Verify</span><span class="footer-disclaimer">Part of BondBack · Apache-2.0</span></div></footer>
 <script type="module">
 function canonical(pack){
   const lines=[`pack:${pack.createdAtISO}`,`deposit:${pack.depositPaidCents}`,`total:${pack.totalDeductedCents}`];
@@ -22,7 +31,7 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
   let pack; try{pack=JSON.parse(m[1]);}catch{out.textContent="Structured block is not valid JSON.";return;}
   const recomputed=await sha(canonical(pack));
   const ok=recomputed===pack.packHash;
-  const lines=[ok?"PACK HASH OK":"PACK HASH MISMATCH",`stored ${pack.packHash}`,`recomputed ${recomputed}`,""];
+  const lines=[ok?"PACK HASH OK":"PACK HASH MISMATCH",`stored     ${pack.packHash}`,`recomputed ${recomputed}`,""];
   for(const f of pack.findings||[]) lines.push(`${f.grade.padEnd(7)} ${f.label} — clause ${f.clauseRef?.section||"MISSING"} photo ${f.photoRef?.hash?.slice(0,12)||"missing"}`);
   lines.push("",`Sources attached: ${(pack.sources||[]).length}`);
   out.textContent=lines.join("\n");

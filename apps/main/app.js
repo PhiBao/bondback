@@ -147,7 +147,12 @@ export const App = { page: new BondBackPage() };
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
   const render = () => {
-    const el = $("state-line"); if (el) el.textContent = JSON.stringify(App.page.getState());
+    const el = $("state-line");
+    if (el) {
+      const s = App.page.getState();
+      const grades = s.findingGrades ? s.findingGrades.map((g) => `${g.label} ${g.grade}`).join(" · ") : "not checked";
+      el.textContent = `${s.today.label} · lease ${s.hasLease ? "loaded" : "empty"} · photos ${s.photoNames.length} · ledger ${s.ledgerRows} rows · ${grades} · pack ${s.packHash ? s.packHash.slice(0, 12) + "…" : "not sealed"}`;
+    }
     const d = $("dossier"); if (!d) return;
     const f = App.page.state.findings;
     if (!f) { d.innerHTML = `<p class="muted">No pack yet. Add evidence, then Build my pack. Deterministic checks run with no AI key needed.</p>`; return; }

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bondback",
+      "front_man": "bondback_guide",
+      "aliases": [
+        "bondback",
+        "bondback_guide"
+      ],
+      "url": "bondback"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

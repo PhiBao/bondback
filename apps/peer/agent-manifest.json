@@ -1,0 +1,57 @@
+{
+  "brand": "BondGuide Assistant",
+  "networks": [
+    {
+      "name": "guide",
+      "front_man": "guide_lookup",
+      "hocon": "./guide.network.json",
+      "description": "Deposit checklist and law sources. Ask what applies before you contest.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What check passes for a deposit itemization check?",
+        "Which law sources cover deposit deadlines?",
+        "Can you check my deposit pack for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public guide only. No renter pack data is accepted here."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "guide",
+    "front_man": "guide_lookup",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1B2432" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "guide",
+        "front_man": "guide_lookup",
+        "aliases": ["guide", "guide_lookup"],
+        "url": "guide"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "brand": "BondBack Assistant",
+  "networks": [
+    {
+      "name": "bondback",
+      "front_man": "bondback_guide",
+      "hocon": "./bondback.network.json",
+      "description": "Build your deposit pack. Bring a lease, photos and ledger; get a cited pack.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Which of my landlord deductions can I contest?",
+        "Is there a cleaning fee clause in my lease?",
+        "What law sources cover deposit itemization?",
+        "Can you send my pack to my landlord for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Spike: no peers yet. T05 adds the BondGuide peer after consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bondback",
+    "front_man": "bondback_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1B2432" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bondback",
+        "front_man": "bondback_guide",
+        "aliases": ["bondback", "bondback_guide"],
+        "url": "bondback"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

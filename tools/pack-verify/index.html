@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pack Verify — BondBack community tool</title><link rel="icon" href="data:,"></head>
+<body style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:system-ui,sans-serif;background:#FAF6EE;color:#1B2432">
+<h1>Pack Verify</h1>
+<p>Community tool from BondBack. Paste an exported BondBack pack (Markdown with the structured JSON block). Recomputes the canonical SHA-256 and reports grade rows. Sends nothing anywhere; runs entirely in your browser with no AI key needed.</p>
+<label for="pack">Pack text</label>
+<textarea id="pack" rows="14" style="width:100%"></textarea>
+<p><button id="verify-btn" type="button">Verify pack</button></p>
+<pre id="out" role="status"></pre>
+<p>Checks: pack hash recomputation, finding grades present (ALLOW/CAUTION/CONTEST), clause/photo references present, sources attached. Limits: verifies integrity of the pack you paste, not the truth of the underlying lease/photos, and not legal validity.</p>
+<script type="module">
+function canonical(pack){
+  const lines=[`pack:${pack.createdAtISO}`,`deposit:${pack.depositPaidCents}`,`total:${pack.totalDeductedCents}`];
+  for(const f of pack.findings||[]) lines.push([f.label,f.amountCents,f.grade,f.clauseRef?.section||"-",f.photoRef?.hash||"-"].join("|"));
+  return lines.join("\n");
+}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+document.getElementById("verify-btn").addEventListener("click", async () => {
+  const t=document.getElementById("pack").value; const out=document.getElementById("out");
+  const m=t.match(/```json\s*([\s\S]*?)```/);
+  if(!m){out.textContent="No structured JSON block found. Paste a full BondBack export.";return;}
+  let pack; try{pack=JSON.parse(m[1]);}catch{out.textContent="Structured block is not valid JSON.";return;}
+  const recomputed=await sha(canonical(pack));
+  const ok=recomputed===pack.packHash;
+  const lines=[ok?"PACK HASH OK":"PACK HASH MISMATCH",`stored ${pack.packHash}`,`recomputed ${recomputed}`,""];
+  for(const f of pack.findings||[]) lines.push(`${f.grade.padEnd(7)} ${f.label} — clause ${f.clauseRef?.section||"MISSING"} photo ${f.photoRef?.hash?.slice(0,12)||"missing"}`);
+  lines.push("",`Sources attached: ${(pack.sources||[]).length}`);
+  out.textContent=lines.join("\n");
+});
+</script>
+</body></html>

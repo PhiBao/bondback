@@ -1,6 +1,8 @@
 {
   "version": 1,
   "networks": {
-    "bondback": {}
+    "bondback": {
+      "guide": "https://bondback-peer.pages.dev/guide"
+    }
   }
 }

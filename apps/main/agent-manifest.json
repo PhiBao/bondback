@@ -20,11 +20,11 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": ["https://bondback-peer.pages.dev"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Spike: no peers yet. T05 adds the BondGuide peer after consent."
+    "note": "Calls only BondGuide in allowed_peers, after the visitor agrees, plus page-local actions."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -54,5 +54,11 @@
     "direct_byok": true,
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_bondback_state", "read_lease", "check_deductions", "build_pack", "export_pack", "get_pack_spec", "prepare_send"]
   }
 }

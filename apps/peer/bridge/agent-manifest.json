@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "guide"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

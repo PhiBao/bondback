@@ -1,1 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BondBack</title><link rel="icon" href="data:,"></head><body style="font-family:Georgia,serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1B2432;background:#FAF6EE"><h1 style="letter-spacing:.02em">BondBack</h1><p>The deposit you get back because your agent kept the receipts.</p><p>Renter site is building. Evidence intake + cited dossier coming here.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BondBack — deposit receipts</title>
+<meta name="description" content="The deposit you get back because your agent kept the receipts.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+<header style="max-width:960px;margin:0 auto;padding:28px 20px 8px">
+  <p class="hash muted">OPEN AGENTIC WEB · BROWSER AGENT · BRING YOUR OWN KEY</p>
+  <h1 style="font-size:34px;margin:6px 0">BondBack</h1>
+  <p class="claim" style="max-width:620px">The deposit you get back because your agent kept the receipts.</p>
+  <p class="muted" style="max-width:620px">Drop your lease, photos and ledger below. Deterministic checks grade each deduction; the assistant words the result. Nothing is sent without your confirmation.</p>
+</header>
+<main style="max-width:960px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:20px">
+  <section aria-labelledby="intake-h" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
+    <h2 id="intake-h">1 · Your evidence (stays in this tab)</h2>
+    <label for="lease">Lease text (paste sections with numbers, e.g. “7. Cleaning…”)</label>
+    <textarea id="lease" rows="6" style="width:100%" placeholder="Paste lease text, or tap Use demo file."></textarea>
+    <p id="photos-note" class="muted">Photos: demo uses kitchen-moveout.jpg, wall-scrape.jpg. Hashes cover the file names and notes you provide.</p>
+    <label for="ledger">Ledger — one line per row: <code>YYYY-MM-DD | amount | memo</code></label>
+    <textarea id="ledger" rows="4" style="width:100%"></textarea>
+    <label for="deductions">Landlord deductions — one line each: <code>label | amount | clauseSection | photoName</code></label>
+    <textarea id="deductions" rows="4" style="width:100%"></textarea>
+    <p style="display:flex;gap:10px;flex-wrap:wrap">
+      <button id="use-demo" type="button">Use demo file (labeled fixture)</button>
+      <button id="build-btn" type="button" style="font-weight:700">Build my pack</button>
+      <a href="receipt.html">Check a pack receipt →</a>
+    </p>
+    <p id="state-line" class="hash muted" role="status"></p>
+  </section>
+  <section aria-labelledby="dossier-h" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
+    <h2 id="dossier-h">2 · Your pack</h2>
+    <div id="dossier"><p class="muted">No pack yet. Add evidence, then Build my pack. Deterministic checks run with no AI key needed.</p></div>
+    <p><button id="export-btn" type="button">Export pack text</button></p>
+    <pre id="export-note" style="white-space:pre-wrap"></pre>
+  </section>
+  <section id="assistant" aria-labelledby="assistant-heading" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
+    <h2 id="assistant-heading">Ask BondBack</h2>
+    <p>I can check which deductions your evidence supports, build a cited pack, and ask the BondGuide peer about deadlines and itemization.</p>
+    <p class="muted">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+  <p class="muted">Grades reflect provided evidence, not legal advice. Photo hashes cover names and notes in this build, not forensic proof. <a href="https://bondback-peer.pages.dev/">BondGuide peer →</a></p>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

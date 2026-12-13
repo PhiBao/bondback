@@ -1,1 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BondGuide — BondBack peer</title><link rel="icon" href="data:,"></head><body style="font-family:Georgia,serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1B2432;background:#FAF6EE"><h1>BondGuide</h1><p>Deposit law-guide and verification peer for BondBack.</p><p>Checklist, sources, and linked agent network building here.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BondGuide — deposit checklist peer</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+<header style="max-width:760px;margin:0 auto;padding:28px 20px 8px">
+  <p class="hash muted">BONDBACK PEER · PUBLIC GUIDE</p>
+  <h1 style="font-size:32px;margin:6px 0">BondGuide</h1>
+  <p class="claim">Checklists and law sources other agents can ask about.</p>
+  <p class="muted">This site shares only public reads. It never receives your lease, photos, or pack. <a href="https://bondback-main.pages.dev/">Build your pack on BondBack →</a></p>
+</header>
+<main style="max-width:760px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:20px">
+  <section style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7" aria-labelledby="cl-h">
+    <h2 id="cl-h">Deposit checklist</h2>
+    <ol id="checklist"></ol>
+  </section>
+  <section style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7" aria-labelledby="law-h">
+    <h2 id="law-h">Law sources (starting points)</h2>
+    <ul id="law-sources"></ul>
+    <p class="muted">Your lease and local rules govern your deposit. These links are starting points, not legal advice.</p>
+  </section>
+  <section id="assistant" aria-labelledby="assistant-heading" style="border:1px solid var(--line);border-radius:6px;padding:18px;background:#FFFDF7">
+    <h2 id="assistant-heading">Ask BondGuide</h2>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <p class="muted">Your messages go to the LLM provider you choose. Other agents calling this site run here on their visitor's key with only the public reads above.</p>
+  </section>
+</main>
+<script type="module" src="peer.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

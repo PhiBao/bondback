@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Receipt check — BondBack</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
+<body style="max-width:760px;margin:0 auto;padding:28px 20px">
+<h1>Receipt check</h1>
+<p>Paste an exported BondBack pack. This page extracts the structured JSON block, recomputes the canonical SHA-256, and reports per-row presence. It sends nothing anywhere.</p>
+<label for="pack">Pack text</label>
+<textarea id="pack" rows="14" style="width:100%"></textarea>
+<p><button id="verify-btn" type="button">Re-verify hashes</button> <a href="index.html">← BondBack</a></p>
+<pre id="out" role="status"></pre>
+<script type="module">
+import { canonicalPackText, sha256Hex } from "./pack-core.js";
+document.getElementById("verify-btn").addEventListener("click", async () => {
+  const t = document.getElementById("pack").value;
+  const m = t.match(/```json\s*([\s\S]*?)```/);
+  const out = document.getElementById("out");
+  if (!m) { out.textContent = "No structured JSON block found. Paste a full BondBack export."; return; }
+  let pack;
+  try { pack = JSON.parse(m[1]); } catch { out.textContent = "Structured block is not valid JSON."; return; }
+  const recomputed = await sha256Hex(canonicalPackText(pack));
+  const ok = recomputed === pack.packHash;
+  out.textContent = [
+    ok ? "PACK HASH OK" : "PACK HASH MISMATCH — pack was changed after sealing.",
+    `Stored:   ${pack.packHash}`,
+    `Recomputed: ${recomputed}`,
+    `Findings: ${(pack.findings||[]).map(f=>`${f.label} [${f.grade}] clause=${f.clauseRef?.section||"-"} photo=${f.photoRef?.hash?.slice(0,8)||"-"}`).join("\n  ")}`,
+    `Sources attached: ${(pack.sources||[]).length}`,
+  ].join("\n");
+});
+</script>
+</body></html>

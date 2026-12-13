@@ -1,0 +1,15 @@
+{
+  "name": "bondback",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs apps/main/bondback.hocon --manifest apps/main/agent-manifest.json --check && node vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs apps/peer/guide.hocon --manifest apps/peer/agent-manifest.json --check",
+    "test": "node --test \"apps/main/tests/*.test.mjs\" \"apps/peer/tests/*.test.mjs\"",
+    "serve:main": "node vendor/agentic-web/skills/agentify-website/scripts/serve_site.mjs apps/main --port 8080 --open-as 127.0.0.1",
+    "serve:peer": "node vendor/agentic-web/skills/agentify-website/scripts/serve_site.mjs apps/peer --port 8081 --open-as localhost"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

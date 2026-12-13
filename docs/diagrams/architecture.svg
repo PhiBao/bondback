@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="BondBack architecture">
+<rect width="900" height="360" fill="#FAF6EE"/>
+<text x="30" y="40" font-family="Georgia,serif" font-size="26" fill="#1B2432">BondBack — architecture (no backend)</text>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#1B2432">
+<rect x="30" y="80" width="250" height="120" rx="8" fill="#FFFDF7" stroke="#E5DDCB"/><text x="50" y="115" font-weight="bold">Main site (renter)</text><text x="50" y="145">Evidence in tab only</text><text x="50" y="170">site actions + dossier</text><text x="50" y="195">runtime (copied)</text>
+<rect x="330" y="80" width="240" height="120" rx="8" fill="#FFFDF7" stroke="#E5DDCB"/><text x="350" y="115" font-weight="bold">Peer: BondGuide</text><text x="350" y="145">Public checklist/sources</text><text x="350" y="170">bridge reads (*)</text><text x="350" y="195">second origin</text>
+<rect x="620" y="80" width="250" height="120" rx="8" fill="#FFFDF7" stroke="#E5DDCB"/><text x="640" y="115" font-weight="bold">External</text><text x="640" y="145">Otari BYOK (visitor key)</text><text x="640" y="170">NANDA Index reads</text><text x="640" y="195">Static host + CORS *</text>
+<text x="30" y="250">Peer call: consent card → peer network runs in caller browser on caller key.</text>
+<text x="30" y="280">Only situation category crosses origins. Visitor key never reaches peer or host.</text>
+<text x="30" y="315" font-size="13" fill="#6B7280">Files: apps/main/agent-manifest.json · bondback.network.json · bridge/  |  apps/peer/*</text>
+</g>
+<path d="M280 140 L330 140" stroke="#B3362B" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#B3362B"/></marker></defs>
+</svg>

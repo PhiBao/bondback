@@ -2,12 +2,77 @@
 
 **The deposit you get back because your agent kept the receipts.**
 
-Live app: _pending deployment — see T02._
-Peer guide: _pending deployment._
-Try it in 60 seconds: _fill after T07 — 1) Open live app 2) Use demo file 3) Open a cited deduction row._
+Live app: https://bondback-main.pages.dev/
+Peer guide: https://bondback-peer.pages.dev/
+Try it in 60 seconds:
+1. Open the live app and tap **Use demo file** (labeled fixture), then **Build my pack** — deterministic checks need no AI key.
+2. Open a deduction row: each grade cites its lease clause, photo hash, and math.
+3. (Optional) In **⚙ AI model settings**, connect Otari with your own key, then ask “Which law sources cover deposit deadlines?” and allow the BondGuide consent card.
 
-Proof links (validator, receipts, consent traces): _filled in build — see README Verification._
+Proof: [manifest](https://bondback-main.pages.dev/agent-manifest.json) · [network](https://bondback-main.pages.dev/bondback.network.json) · [peer manifest](https://bondback-peer.pages.dev/agent-manifest.json) · validator output and consent traces in `spike/PEER_LOG.md` · receipt re-verification at https://bondback-main.pages.dev/receipt.html
 
-Open-source building blocks for the Open Agentic Web Challenge: a rental-deposit recovery pack builder whose browser agent network reads lease, photos, and ledger through validated site actions, grades deductions with deterministic code, cites every line to a lease clause, photo hash, and law source, and can verify with a second-origin peer after explicit consent. Visitor brings their own Otari key; the host pays nothing.
+Diagrams: [architecture](docs/diagrams/architecture.svg) · [user flow](docs/diagrams/user-flow.svg) · [trust model](docs/diagrams/trust-model.svg)
 
-Built during the hackathon. Spec: MVP Profile 0.3. Licence: Apache-2.0 (see LICENSE).
+## Product
+
+BondBack is a rental-deposit recovery pack builder for urban renters with $800–$2,500 at risk and no lawyer. Lease text, photo names/notes, and a payment ledger never leave the tab except as a situation category; deterministic code grades each landlord deduction (ALLOW/CAUTION/CONTEST evidence grades), cites clause + photo hash + math, and seals a SHA-256 pack you export and send yourself. The assistant runs in your browser on your own LLM key — the host pays nothing. Grades reflect provided evidence, not legal advice.
+
+## User Experience
+
+File-first guided flow: evidence rail → dossier rows (expand for clause quote, photo hash, law sources) → optional BondGuide peer verification after a consent card → sealed export + receipt check. First cited row appears in under 90 seconds with the demo file and no key. Chat answers follow-ups only from tool results.
+
+## Innovation
+
+What was previously hard: assembling a citable, cross-site-verifiable claim without surrendering documents to a platform or paying inference for every visitor. BondBack combines a portable Neuro SAN network, validated `website_*` actions, consent-gated peer calling, deny-by-default private context, and WebCrypto seals — all static, all browser-run. Code decides grades/math/hashes; the model only words tool results.
+
+## Hackathon Relevance
+
+Open Agentic Web Challenge, single main pool (target First Prize). Sponsor map (winner = file to open):
+
+- Spec conformance — `apps/main/agent-manifest.json`, `apps/main/bondback.network.json`, `apps/main/links.json`, `apps/main/bridge/` (build-generated bridge; do not hand-edit). Stage One: pass/fail manifest+network+runtime+CORS+consent.
+- Neuro SAN (HOCON→JSON) — `apps/main/bondback.hocon` (front `bondback_guide` + `clause_checker` + `pack_drafter`), `apps/peer/guide.hocon`. Build: `node vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs apps/main/bondback.hocon --manifest apps/main/agent-manifest.json --check`
+- Otari (BYOK router) — `apps/main/agent-manifest.json` `llm_router` (`https://api.otari.ai/api/v1`, model hint `alibaba/qwen3.8-flash` in `bondback.hocon`); settings panel via copied runtime (`apps/main/runtime/`). Visitor pays; OAuth connect offered by runtime.
+- NANDA Index — `docs/NANDA.md` (discovery files + live check; Index listing is a founder step, fallback documented).
+- MCP/site actions — `apps/main/site-actions.js` (incl. irreversible `prepare_send` with version/total guards), `apps/main/bridge/bridge-actions.js` (public `get_pack_spec` only), `apps/peer/bridge/bridge-actions.js` (public reads `*`).
+- Provenance — `apps/main/pack-core.js` (grades, canonical text, SHA-256), `apps/main/receipt.html`, `tools/pack-verify/`.
+- Hosting — Cloudflare Pages x2 with `_headers` CORS `*` on public agent files + sandbox CSP.
+
+Criteria: Technological Implementation (conformance + peer + consent + fail-closed) · Design (tenant file-folder dossier, complete flow) · Potential Impact (named renter pain + shared Pack Verify tool) · Quality of Idea (photo+clause+hash chain, code-decides pattern in a new domain).
+
+## Provenance
+
+Built during the hackathon: BondBack/peer pages, networks, actions, deterministic core, verifier, docs/diagrams. Reused unchanged: skill browser runtime copies in `apps/*/runtime/` and skill build/check scripts (pinned in `VENDOR.md`, Apache-2.0); Otari router and NANDA discovery as external services. AI tools assisted spec/steering/build inside this repo; no prior project-specific code. Demo lease/photos/ledger are labeled fixtures; grading, sealing, consent, and peer fetching run for real.
+
+## Architecture
+
+Frontend-only static + providers. No backend: no secrets to custody (visitor key stays in browser), no persistence (packs export as files), no webhooks/jobs (tab-scoped by spec). Main and peer are separate origins so the peer call is real. See diagrams above. Assistant sends your messages and page data it reads to the LLM provider you choose — the page says so plainly.
+
+## Running
+
+Prerequisites: Node 22+. Copy `.env.example` names to local `.env` only for your own testing (never commit values). Fetch pinned skill scripts per `VENDOR.md` into `vendor/agentic-web/`.
+
+- Check: `npm run check`
+- Test: `npm test`
+- Serve main: `npm run serve:main` (127.0.0.1:8080) · Serve peer: `npm run serve:peer` (localhost:8081) — different host names so local keys stay apart; use a low-limit key locally, then Delete setup and close the tab.
+
+## Demo
+
+Live app above. Try demo file → build → expand a CONTEST row (Wall paint touch-up: no clause 8 in demo lease) → export → paste into receipt check. Chat: connect Otari, ask about grades or deadlines; peer questions show a BondGuide consent card first.
+
+## Verification
+
+- Implemented & live: manifest/network/runtime, dossier grading/sealing/export, peer fetching + bridge reads, BYOK panel, receipt re-verification. Externally verifiable: validator/`check_partner` outputs (`spike/PEER_LOG.md`), public JSON + CORS headers (curl them), hash recomputation on receipt page.
+- Mocked/fixture (labeled): demo lease/photos/ledger; photo hashes cover names+notes, not forensic image proof.
+- Deterministic no-key path: intake → grades → seal → export all work without any LLM call.
+
+Other sites calling BondBack get only the public `get_pack_spec` bridge read; visitors of calling sites also get a consent card if BondBack asks BondGuide. BondGuide shares only public checklist/source reads.
+
+Linked site: BondGuide network `https://bondback-peer.pages.dev/guide`. Consent card shows origin + first 140 chars; Always allow covers that host until reload. Requests contain only the situation category + short question — never names/emails/codes (you check the card; runtime does not filter). Peer runs in this browser on your key; calls cost more than the card estimate.
+
+## Security and Reliability
+
+See `SECURITY_NOTES.md`. Key stays in origin storage, never in URLs/prompts/logs/peer requests; strict minimal scripts + sandbox CSP; irreversible prepare is human-confirmed and sends nothing; failures report honestly (unknown outcomes never auto-retried).
+
+## Limitations and Roadmap
+
+Jurisdiction breadth is scoped (demo lease + cite-what-you-provided honesty); PDF/photo intake is text/name-based in MVP; NANDA web listing is a founder step (live discovery files + checks ship now). Next: real PDF/photo bytes + EXIF, more city templates with tenant-union pilots, MCP facade, keep sites live beyond judging. Licence: Apache-2.0.

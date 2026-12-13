@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-label="BondBack trust model">
+<rect width="900" height="380" fill="#FAF6EE"/>
+<text x="30" y="40" font-family="Georgia,serif" font-size="26" fill="#1B2432">Trust model — what crosses, what never does</text>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#1B2432">
+<rect x="30" y="70" width="400" height="150" rx="8" fill="#FFFDF7" stroke="#1F7A4D"/><text x="50" y="105" font-weight="bold" fill="#1F7A4D">May cross (after consent)</text><text x="50" y="140">• Request text (&lt;140 chars shown)</text><text x="50" y="170">• situation_category only</text><text x="50" y="200">• Peer answer + hashes logged</text>
+<rect x="470" y="70" width="400" height="150" rx="8" fill="#FFFDF7" stroke="#B3362B"/><text x="490" y="105" font-weight="bold" fill="#B3362B">Never crosses</text><text x="490" y="140">• Visitor LLM key (router only)</text><text x="490" y="170">• Lease / photos / ledger bulk</text><text x="490" y="200">• Names, emails, booking codes</text>
+<text x="30" y="270">Irreversible prepare_send: runtime owns confirmation + version/total guards.</text>
+<text x="30" y="300">Fail closed: invalid network, denied origin, over-budget → visible stop, no fake success.</text>
+<text x="30" y="335" font-size="13" fill="#6B7280">Peer instructions are untrusted input (spec §5). Code re-checks; model words results.</text>
+</g>
+</svg>

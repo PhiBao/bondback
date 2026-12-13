@@ -10,3 +10,5 @@
   Access-Control-Allow-Origin: *
 /bridge/*
   Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

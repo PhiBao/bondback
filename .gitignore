@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+vendor/
 *.local
 node_modules/
 dist/
@@ -8,3 +9,4 @@ dist/
 spike/*.log
 uploads/
 local-data/
+.wrangler/

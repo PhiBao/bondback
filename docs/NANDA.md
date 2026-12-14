@@ -1,5 +1,15 @@
 # NANDA Index — honest status + listing guide
 
+## Status: LISTED ✅ (2026-12-14, via Inkbox flow)
+
+- Agent address: `kiter0211gmailcom@inkboxmail.com` (Inkbox, claimed)
+- Identifier: `urn:air:host39.org:personal:kiter0211gmailcom@inkboxmail.com`
+- Org: `inkbox-kiter0211gmailcom`, display name Kiter, status **active**, email_verified true (public resolve + search `q=bondback` verified)
+- Registry URL: https://bondback-main.pages.dev/.well-known/agent-card.json (media_type `application/a2a-agent-card+json`)
+- Secrets (Inkbox key, NANDA password/token) live only in local gitignored `.env` — never commit. Token expires ~1 day; re-login with stored password when needed.
+- Mailbox watch: automation `bondback-nanda-mailbox-watch` (`aut_27595700a0017LIO0SxrNuJyYl`) every 5 minutes — reports unread Inkbox mail to founder, never sends replies.
+- Registration followed https://my.nandaindex.org/inkbox/SKILL.md (Inkbox signup → founder code → NANDA register → mailbox token confirms).
+
 ## Do we use NANDA at runtime? No (checked 2026-12-14)
 
 `grep -RIn "nandaindex|NANDA" apps proxy tools --exclude-dir=runtime` → no matches. The BondGuide peer URL is declared in `bondback.hocon`/`allowed_peers` (spec named-link resolution), not discovered via the Index at runtime. This file must not be read as claiming runtime NANDA use. A listing therefore means: **discoverable + resolvable via NANDA Index**, nothing more — say exactly that in the submission.

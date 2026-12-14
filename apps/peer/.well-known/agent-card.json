@@ -1,0 +1,25 @@
+{
+  "name": "BondGuide",
+  "description": "Public deposit checklist and law-source guide peer for BondBack. Shares only public reads with any caller after visitor consent on the calling site.",
+  "version": "0.1.0",
+  "url": "https://bondback-peer.pages.dev/",
+  "preferredTransport": "HTTP+JSON",
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "0.3",
+      "url": "https://bondback-peer.pages.dev/agent-manifest.json"
+    }
+  ],
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "deposit-guide",
+      "name": "Deposit checklist and law sources",
+      "description": "Answers checklist and itemization questions from public sources.",
+      "tags": ["tenant", "deposit", "guide"]
+    }
+  ]
+}

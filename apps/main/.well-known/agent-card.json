@@ -1,0 +1,25 @@
+{
+  "name": "BondBack",
+  "description": "Rental deposit recovery pack builder. Grades landlord deductions against lease clauses and photo hashes in the visitor browser, seals a cited SHA-256 pack, and verifies with the BondGuide peer after consent.",
+  "version": "0.1.0",
+  "url": "https://bondback-main.pages.dev/",
+  "preferredTransport": "HTTP+JSON",
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "0.3",
+      "url": "https://bondback-main.pages.dev/agent-manifest.json"
+    }
+  ],
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "deposit-pack",
+      "name": "Deposit recovery pack",
+      "description": "Checks lease, photos and ledger evidence and builds a cited, hash-sealed deduction pack.",
+      "tags": ["tenant", "deposit", "evidence"]
+    }
+  ]
+}

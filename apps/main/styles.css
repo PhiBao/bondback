@@ -870,3 +870,11 @@
       }
     }
   
+/* v3 fixes: photo previews, export box, agent panel spacing */
+.photo-thumb{height:72px;border-radius:4px;overflow:hidden;background:#EFE9DC;display:flex;align-items:center;justify-content:center}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-tile figcaption{font-size:12px}
+.btn-remove{font-size:11px;padding:2px 8px;border:1px solid var(--rule-tile);border-radius:999px;background:var(--sheet);cursor:pointer}
+#export-note{max-height:320px;overflow:auto;border:1px solid var(--rule);border-radius:6px;padding:14px;background:#FFFDF7}
+#agent-app .ns-anode{margin-bottom:10px}
+#agent-app .ns-aicon{font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:2px 6px}

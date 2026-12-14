@@ -55,6 +55,7 @@ export class AssistantMount {
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant connected to this page.";
+      AssistantMount.fixAgentIcons();
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -84,6 +85,21 @@ export class AssistantMount {
    * Replace the runtime's general first chat message with GREETING. "New chat" keeps the
    * first message, so the greeting stays for the whole visit.
    */
+
+  // Emoji agent icons render as tofu boxes without a color-emoji font (headless/Linux).
+  // Swap them for two-letter monograms so the panel reads everywhere; runtime untouched.
+  static fixAgentIcons() {
+    const swap = () => document.querySelectorAll("#agent-app .ns-aicon").forEach((el) => {
+      if (el.dataset.bbFixed) return;
+      const nameEl = el.closest(".ns-anode")?.querySelector(".ns-aname");
+      const words = (nameEl?.textContent || "").trim().split(/\s+/).filter(Boolean);
+      el.textContent = words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : "●";
+      el.dataset.bbFixed = "1";
+    });
+    swap();
+    new MutationObserver(swap).observe(document.querySelector("#agent-app") || document.body, { childList: true, subtree: true });
+  }
+
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {

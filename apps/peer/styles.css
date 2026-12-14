@@ -870,3 +870,6 @@
       }
     }
   
+/* v3 fixes: agent panel spacing */
+#agent-app .ns-anode{margin-bottom:10px}
+#agent-app .ns-aicon{font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:2px 6px}

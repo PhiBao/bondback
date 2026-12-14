@@ -11,8 +11,8 @@ export const DEMO = {
     "11. Wear and tear. Ordinary wear and tear is excluded from deductions.",
   ].join("\n"),
   photos: [
-    { name: "kitchen-moveout.jpg", text: "LD_PREVIEW kitchen counter and sink after clean-out", takenNote: "move-out day" },
-    { name: "wall-scrape.jpg", text: "LD_PREVIEW wall scuff near entry", takenNote: "move-out day" },
+    { name: "kitchen-moveout.jpg", text: "LD_PREVIEW kitchen counter and sink after clean-out", takenNote: "move-out day", thumbUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%23EFE9DC'/%3E%3Crect x='20' y='55' width='160' height='10' fill='%23B8AB8F'/%3E%3Crect x='30' y='30' width='55' height='25' fill='%23D8CFBC'/%3E%3Crect x='115' y='30' width='55' height='25' fill='%23D8CFBC'/%3E%3C/svg%3E" },
+    { name: "wall-scrape.jpg", text: "LD_PREVIEW wall scuff near entry", takenNote: "move-out day", thumbUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%23EFE9DC'/%3E%3Cpath d='M30 90 L90 40 L120 75 L170 35' stroke='%23B3362B' stroke-width='4' fill='none'/%3E%3C/svg%3E" },
   ],
   ledgerText: [
     "2026-03-01 | 1500.00 | Security deposit paid",
@@ -177,7 +177,7 @@ if (typeof document !== "undefined") {
     if ($("deductions")) $("deductions").value = App.page.state.deductionsText;
     if ($("photos-note")) $("photos-note").textContent = `Photos in tab: ${App.page.state.photos.map((p) => p.name).join(", ") || "none yet — upload or Use demo file"}`;
     const tiles = $("photo-tiles");
-    if (tiles) tiles.innerHTML = App.page.state.photos.map((p) => `<figure class="photo-tile">${p.thumbUrl ? `<img src="${p.thumbUrl}" alt="">` : ""}<figcaption>${p.name}<br><span class="hash">${(p.bytesHash || "").slice(0, 12)}…</span> <button type="button" data-remove="${p.name}">Remove</button></figcaption></figure>`).join("");
+    if (tiles) tiles.innerHTML = App.page.state.photos.map((p) => `<figure class="photo-tile">${p.thumbUrl ? `<div class="photo-thumb"><img src="${p.thumbUrl}" alt="${p.name}"></div>` : `<div class="photo-thumb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A8175" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><polyline points="21 15 16 10 5 19"/></svg></div>`}<figcaption><span class="photo-tile-name">${p.name}</span><br><span class="photo-hash">${(p.bytesHash || "demo").slice(0, 12)}…</span> <button type="button" class="btn-remove" data-remove="${p.name}">Remove</button></figcaption></figure>`).join("");
     tiles?.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => { App.page.removePhoto(b.dataset.remove); syncInputs(); render(); }));
   }
   render();

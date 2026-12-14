@@ -162,7 +162,7 @@ if (typeof document !== "undefined") {
   const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
   on("use-demo", "click", () => { App.page.useDemo(); syncInputs(); render(); });
   on("build-btn", "click", async () => { collect(); await App.page.buildPack(); render(); });
-  on("export-btn", "click", () => { collect(); const r = App.page.exportPack(); const t = $("export-note"); if (t) t.textContent = r.ok ? r.text : r.reason; });
+  on("export-btn", "click", () => { const r = App.page.exportPack(); const t = $("export-note"); if (t) t.textContent = r.ok ? r.text : r.reason; });
   function collect() {
     App.page.setEvidence({
       leaseText: $("lease")?.value ?? "",

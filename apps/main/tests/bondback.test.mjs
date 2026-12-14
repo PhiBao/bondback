@@ -41,6 +41,15 @@ test("pack seals and re-hashes stably", async () => {
   assert.notEqual(await sha256Hex(canonicalPackText(tampered)), pack.packHash);
 });
 
+test("export after build returns markdown with pack hash (no re-collect wipe)", async () => {
+  App.page.useDemo();
+  await App.page.buildPack();
+  const r = App.page.exportPack();
+  assert.equal(r.ok, true);
+  assert.ok(r.text.includes("BondBack deposit pack"));
+  assert.ok(r.text.includes(App.page.state.pack.packHash));
+});
+
 test("prepare_send refuses stale version and wrong total, prepares without sending", async () => {
   App.page.useDemo();
   await App.page.buildPack();
